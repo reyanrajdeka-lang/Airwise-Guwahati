@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: "Poppins", system-ui, -apple-system, sans-serif;
+    background-color: #0A0F1E;
+    color: #F1F5F9;
+  }
+
+  body {
+    background-color: #0A0F1E;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+}
+
+.font-mono-tabular {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Glassmorphism surfaces */
+.glass-surface {
+  background: linear-gradient(
+    145deg,
+    rgba(22, 31, 56, 0.72) 0%,
+    rgba(13, 19, 38, 0.84) 100%
+  );
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-hero {
+  background: radial-gradient(
+      circle at 18% 35%,
+      rgba(255, 90, 31, 0.16) 0%,
+      rgba(255, 90, 31, 0.04) 42%,
+      transparent 72%
+    ),
+    linear-gradient(
+      145deg,
+      rgba(24, 33, 60, 0.82) 0%,
+      rgba(12, 18, 36, 0.92) 100%
+    );
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 138, 76, 0.18);
+}
+
+/* Shimmer loading animation */
+@keyframes shimmerSlide {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.shimmer-block {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.03) 25%,
+    rgba(255, 255, 255, 0.09) 50%,
+    rgba(255, 255, 255, 0.03) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmerSlide 1.6s infinite linear;
+}
+
+/* Gauge breathing animation */
+@keyframes gaugeBreathe {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.78;
+  }
+  50% {
+    transform: scale(1.045);
+    opacity: 1;
+  }
+}
+
+.animate-gauge-breathe {
+  animation: gaugeBreathe 3.8s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@keyframes hotspotPulse {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.75;
+  }
+  70% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+.animate-hotspot-pulse {
+  animation: hotspotPulse 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-gauge-breathe,
+  .animate-hotspot-pulse,
+  .shimmer-block {
+    animation: none !important;
+  }
+}
+
+/* Custom dark scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(10, 15, 30, 0.4);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.4);
+}

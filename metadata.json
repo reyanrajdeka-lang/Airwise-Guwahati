@@ -1,0 +1,6 @@
+{
+  "name": "AirWise Guwahati",
+  "description": "Futuristic urban air quality intelligence, clean route finder, and bilingual AI health assistant for Guwahati.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
